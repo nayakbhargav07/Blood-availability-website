@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nearest Blood Bank Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 20px; }
+    h1 { color: #b30000; }
+    form, .result { background: #fff; padding: 20px; border-radius: 8px; max-width: 500px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 10px; }
+    input, select, button { width: 100%; padding: 8px; margin-top: 5px; }
+    button { background: #b30000; color: white; border: none; margin-top: 15px; cursor: pointer; }
+    button:hover { background: #800000; }
+    .result { margin-top: 20px; }
+  </style>
+</head>
+<body><h1>Nearest Blood Bank Finder</h1><form id="bloodForm">
+  <label>Patient Name:</label>
+  <input type="text" id="name" required /><label>Phone Number:</label> <input type="tel" id="phone" required />
+
+<label>Blood Group Required:</label> <select id="blood" required> <option value="">Select</option> <option>A+ve</option> <option>A-ve</option> <option>B+ve</option> <option>B-ve</option> <option>O+ve</option> <option>O-ve</option> </select>
+
+<label>Accident Location (Latitude, Longitude):</label> <input type="text" id="location" placeholder="e.g. 15.3647, 75.1239" required />
+
+<button type="submit">Find Blood Bank</button>
+
+</form><div class="result" id="result"></div><script>
+  const bloodBanks = [
+    {
+      name: "KIMS Blood Bank",
+      lat: 15.3647,
+      lon: 75.1239,
+      bloods: ["A+ve", "A-ve", "B+ve", "B-ve", "O+ve"]
+    },
+    {
+      name: "SDM Blood Bank",
+      lat: 15.3490,
+      lon: 75.1385,
+      bloods: ["A+ve", "B+ve", "B-ve", "O+ve", "O-ve"]
+    },
+    {
+      name: "Lions Blood Bank",
+      lat: 15.3515,
+      lon: 75.1200,
+      bloods: ["A+ve", "A-ve", "B+ve",
