@@ -1,19 +1,29 @@
+
 const mysql = require('mysql2');
 
-const con = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '1234',
-    database: 'BloodConnect1'
+const con = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT || 3306,
+
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0
 });
 
-con.connect(function(err) {
+con.getConnection(function(err, connection) {
+
     if (err) {
-        console.log("Database connection failed:", err);
+        console.log("Database connection failed:", err.message);
         return;
     }
 
     console.log("Connected to BloodConnect1 database successfully!");
+
+    connection.release();
+
 });
 
 module.exports = con;
