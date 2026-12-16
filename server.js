@@ -1,3 +1,4 @@
+
 const express = require('express');
 const con = require('./db');
 const bcrypt = require('bcryptjs');
@@ -6,6 +7,11 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// HOME PAGE
+app.get("/", function(req, res) {
+    res.sendFile(__dirname + "/login.html");
+});
 
 // Serve HTML, CSS and JavaScript files
 app.use(express.static(__dirname));
@@ -627,9 +633,17 @@ app.get('/api/test-db', function(req, res) {
 });
 
 
-// START SERVER
-app.listen(3000, function() {
+// EXPORT EXPRESS APP FOR VERCEL
+module.exports = app;
 
-    console.log("BloodConnect server running at http://localhost:3000");
 
-});
+// RUN LOCALLY
+if (require.main === module) {
+
+    const PORT = process.env.PORT || 3000;
+
+    app.listen(PORT, function() {
+        console.log("BloodConnect server running on port " + PORT);
+    });
+
+}
